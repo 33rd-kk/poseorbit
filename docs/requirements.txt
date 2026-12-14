@@ -6,4 +6,4 @@ zensical==0.1.3
 mkdocstrings==1.0.8
 mkdocstrings-python==2.0.11
 pymdown-extensions==13.1.2
-ruff==0.17.6  # mkdocstrings formats long signatures with it
+ruff==0.17.7  # mkdocstrings formats long signatures with it
