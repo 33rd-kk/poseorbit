@@ -34,4 +34,12 @@ jobs:
           /tmp/audit/bin/pip install -e ".[server]"
           pip install pip-audit
       # poseorbit itself (editable, not on PyPI) is skipped; any finding fails the job.
-      - run: pip-audit --path /tmp/audit/lib/python3.13/site-packages --skip-editable --desc on
+      #
+      # Skipped on purpose, each with its reason. Remove a line once a fixed
+      # release exists, so the audit checks for it again.
+      # - CVE-2026-137940 (pillow 13.0.0, no fixed release yet): ImageMath's
+      #   integer divide and modulo crash on INT32_MIN / -1. poseorbit never
+      #   uses ImageMath, so its code cannot reach the crash.
+      - run: >-
+          pip-audit --path /tmp/audit/lib/python3.13/site-packages --skip-editable --desc on
+          --ignore-vuln CVE-2026-137940
